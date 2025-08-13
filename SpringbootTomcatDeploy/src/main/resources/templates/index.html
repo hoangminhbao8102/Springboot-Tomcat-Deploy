@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title th:text="${title}">Tomcat Deploy</title>
+  <link rel="stylesheet" th:href="@{/style.css}"/>
+</head>
+<body>
+<header class="container">
+  <h1 th:text="${title}">Đóng gói & triển khai Spring Boot trên Tomcat</h1>
+  <nav>
+    <a th:href="@{/}">Trang chủ</a> |
+    <a th:href="@{/deploy}">Hướng dẫn triển khai</a> |
+    <a th:href="@{/about}">Giới thiệu</a> |
+    <a href="/springboot-tomcat-deploy/health">/health</a>
+  </nav>
+  <hr/>
+</header>
+
+<main class="container">
+  <section>
+    <h2>Demo chạy trên Tomcat</h2>
+    <p>Project này được đóng gói dạng <strong>WAR</strong> để triển khai trên <strong>Apache Tomcat</strong> ngoài (external container).</p>
+    <ul>
+      <li>Trang MVC dùng <em>Thymeleaf</em></li>
+      <li>API mẫu: <code>POST /api/echo</code></li>
+      <li>Health check: <code>GET /health</code></li>
+    </ul>
+  </section>
+
+  <section>
+    <h3>Thử API</h3>
+    <form id="echoForm">
+      <input type="text" id="msg" placeholder="Nhập message..." required/>
+      <button type="submit">Gửi</button>
+    </form>
+    <pre id="result"></pre>
+  </section>
+</main>
+
+<footer class="container">
+  <hr/>
+  <small>© 2025 SpringBootTomcatDeploy</small>
+</footer>
+
+<script>
+document.getElementById('echoForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const message = document.getElementById('msg').value;
+  const resp = await fetch('/springboot-tomcat-deploy/api/echo', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({message})
+  });
+  const data = await resp.json();
+  document.getElementById('result').textContent = JSON.stringify(data, null, 2);
+});
+</script>
+</body>
+</html>

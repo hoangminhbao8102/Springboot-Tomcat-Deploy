@@ -1,0 +1,7 @@
+*{box-sizing:border-box} body{font-family:system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;line-height:1.6;margin:0}
+.container{max-width:980px;margin:0 auto;padding:1rem}
+header h1{margin:.5rem 0 0}
+nav a{margin-right:.5rem;text-decoration:none}
+form input{padding:.5rem;margin-right:.5rem}
+pre{background:#f6f8fa;padding:.75rem;border-radius:6px;overflow:auto}
+footer{margin-top:2rem}

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title th:text="${title}">Triển khai</title>
+  <link rel="stylesheet" th:href="@{/style.css}"/>
+</head>
+<body>
+<div class="container">
+  <h1 th:text="${title}">Hướng dẫn đóng gói & triển khai WAR</h1>
+
+  <ol>
+    <li>Build project:
+      <pre>mvn clean package</pre>
+      Kết quả: <code>target/springboot-tomcat-deploy-1.0.0.war</code>
+    </li>
+    <li>Copy WAR vào thư mục <code>$CATALINA_BASE/webapps</code> của Tomcat (ví dụ: <code>C:\apache-tomcat-10.1.x\webapps\</code>).</li>
+    <li>Khởi động Tomcat: chạy <code>bin/startup.bat</code> (Windows) hoặc <code>bin/startup.sh</code> (Linux/Mac).</li>
+    <li>Mở trình duyệt: <code>http://localhost:8080/springboot-tomcat-deploy/</code></li>
+  </ol>
+
+  <h2>Sửa context path</h2>
+  <p>Mặc định dùng <code>server.servlet.context-path=/springboot-tomcat-deploy</code>. 
+  Bạn có thể đổi tên WAR thành <code>ROOT.war</code> để truy cập tại <code>/</code>.</p>
+
+  <h2>Ghi chú tương thích</h2>
+  <ul>
+    <li>Spring Boot 3.x yêu cầu Jakarta Servlet 6 (Tomcat 10.1+).</li>
+    <li>Khuyến nghị Tomcat 10.1.x ổn định. Tomcat 11 có thể hoạt động nhưng nên kiểm thử.</li>
+  </ul>
+
+  <a th:href="@{/}">← Về trang chủ</a>
+</div>
+</body>
+</html>
